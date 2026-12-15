@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>오늘 서울은 하루종일 맑음 — 보내지 않은 답장</title>
-  <meta name="description" content="서울의 어느 겨울 골목. 모퉁이 빈 점포에 들어서면 세 풍경이 서로의 소리에 응답한다.">
+  <meta name="description" content="어느 겨울 골목. 모퉁이 빈 점포에 들어서면 세 풍경이 서로의 소리에 응답한다.">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#10131c">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%2310131c'/%3E%3Cpath fill='none' stroke='%2364ffcf' stroke-width='2' d='M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5'/%3E%3Ccircle cx='12' cy='12' r='2.8' fill='%23ffd681'/%3E%3C/svg%3E">
@@ -25,7 +25,7 @@ nav button:hover,form button:hover,#home:hover{background:#15191b99}
 #about{gap:13px;font-size:1.16rem;letter-spacing:-.04em;font-weight:350}
 .mark{width:22px;height:22px;color:#64ffcf;stroke-linecap:square;stroke-linejoin:miter}
 .mark circle{fill:#ffd681;stroke:none}
-#sound[aria-pressed=true] .muted,#sound[aria-pressed=false] .loud{display:none}
+:is(#sound,#posterSound)[aria-pressed=true] .muted,:is(#sound,#posterSound)[aria-pressed=false] .loud{display:none}
 #maxState{position:absolute;top:calc(100% + 8px);right:0;padding:5px 10px;color:#f0ede7;background:#111a24b8;border-radius:4px;font:400 .77rem ui-monospace,monospace;letter-spacing:.06em}
 #maxState.live{color:#ffda83}
 .corner{left:var(--x);bottom:max(var(--y),env(safe-area-inset-bottom));display:grid;gap:5px}
@@ -182,8 +182,8 @@ dialog select{max-width:80%;border:1px solid #afb7c45c;background:#25323b;color:
 </style>
 </head>
 <body>
-  <main id="stage" aria-label="서울의 골목과 모퉁이 전시실">
-    <canvas id="world" tabindex="0" aria-label="서울의 골목. 드래그로 둘러보고 바닥을 누르거나 WASD로 걸어보세요."></canvas>
+  <main id="stage" aria-label="골목과 모퉁이 전시실">
+    <canvas id="world" tabindex="0" aria-label="드래그로 골목을 둘러보고 바닥을 누르거나 WASD로 걸어보세요."></canvas>
     <div class="shade"></div>
     <div id="points" role="group" aria-label="바닥 관람 지점"></div>
     <div id="shutter"></div>
@@ -202,7 +202,7 @@ dialog select{max-width:80%;border:1px solid #afb7c45c;background:#25323b;color:
     </header>
     <div class="corner">
       <div class="where"><span id="location">전시장 앞</span><span id="season">겨울</span></div>
-      <div class="day"><span>서울 시각</span><time id="clock"></time><span id="period"></span></div>
+      <div class="day"><time id="clock"></time><span id="period"></span></div>
     </div>
     <div id="guide"><span id="tip">드래그로 둘러보기 · 원을 눌러 이동 · 바닥 클릭 또는 WASD로 걷기</span>
       <div id="actions">
@@ -254,7 +254,7 @@ dialog select{max-width:80%;border:1px solid #afb7c45c;background:#25323b;color:
       <p>골목에서는 전시장이 보이는 범위에서만 걸을 수 있어요. 이동하면 시선이 전시장으로 돌아옵니다. 멈춘 뒤 화면을 끌면 주변을 볼 수 있어요.</p>
       <p>경동부동산 쪽에서 뒤를 돌아보면 차양 아래 파란 시트지가 붙은 유리문을 열어 볼 수 있어요. 가게는 외부에서만 관람합니다.</p>
       <p>‘전시장 입장’ 또는 전시실 유리문을 누른 뒤 자유롭게 걸어보세요. 안쪽 문을 누르면 상가 공용 복도가 보입니다. 관람 구역은 문 앞까지입니다.</p>
-      <p>서울의 현재 시각에 따라 빛이 변합니다. 눈은 겨울을 가정한 연출입니다. 소리는 스피커 버튼으로 켜고 끕니다.</p>
+      <p>시간에 따라 골목의 빛이 달라집니다. 눈은 겨울을 가정한 연출입니다. 소리는 스피커 버튼으로 켜고 끕니다.</p>
       <p>움직이는 차를 민트색 괄호가 따라갑니다. 음이 울리면 그 곁에 음이름이 잠깐 나타납니다.</p>
       <p class="detail">← → 지점 이동 · G 지점 목록 · H 화면 표시 · R 첫 위치 · M 소리</p>
       <p id="credits" class="detail"></p>
@@ -286,6 +286,6 @@ dialog select{max-width:80%;border:1px solid #afb7c45c;background:#25323b;color:
     window.addEventListener('unhandledrejection',e=>{if(!boot.hidden)failure(e.reason?.message)});
     window.loadWatch=setTimeout(()=>offerRetry(window.exhibitUI?.timeout||'전시장 골목을 준비하고 있어요. 평소보다 조금 더 걸리고 있어요.'),15000);
   </script>
-  <script src="./assets/main-YZ4ZNCJP.js"></script>
+  <script src="./assets/main-POWP3IYO.js"></script>
 </body>
 </html>
