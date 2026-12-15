@@ -157,7 +157,8 @@ dialog select{max-width:80%;border:1px solid #afb7c45c;background:#25323b;color:
   user-select:text;-webkit-user-select:text;touch-action:pan-y pinch-zoom}
 .printline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3em 1em;
   font-weight:350;font-size:.875rem;line-height:1.35;padding-bottom:14px;border-bottom:1px solid}
-#statement h2{font-weight:400;font-size:1.35em;line-height:1.42;margin:1em 0}
+#statement h2{font-family:ExhibitTitle,serif;font-weight:400;font-size:1.35em;line-height:1.42;margin:1em 0;letter-spacing:normal}
+#printPlace{font-family:ExhibitMono,monospace;letter-spacing:normal}
 #statement p{margin:0 0 1.05em}
 #statementBody:after{content:'';display:block;width:3.1em;height:3px;background:#cb4829;margin-top:1.6em}
 #statement footer{display:flex;align-items:center;margin:10px auto 0;background:#101a25cc;
@@ -303,7 +304,7 @@ dialog select{max-width:80%;border:1px solid #afb7c45c;background:#25323b;color:
       <p>경동부동산 쪽에서 뒤를 돌아보면 차양 아래 파란 시트지가 붙은 유리문을 열어 볼 수 있어요. 가게는 외부에서만 관람합니다.</p>
       <p>‘전시장 입장’ 또는 전시실 유리문을 누른 뒤 자유롭게 걸어보세요. 안쪽 문을 누르면 상가 공용 복도가 보입니다. 관람 구역은 문 앞까지입니다.</p>
       <p>시간에 따라 골목의 빛이 달라집니다. 눈은 겨울을 가정한 연출입니다. 소리는 스피커 버튼으로 켜고 끕니다.</p>
-      <p>움직이는 차를 민트색 괄호가 따라갑니다. 음이 울리면 그 곁에 음이름이 잠깐 나타납니다.</p>
+      <p>민트색 괄호가 움직이는 차를 따라갑니다. 차의 움직임이 음을 내면 괄호가 빨갛게 바뀌고 그 옆에 음이름이 잠깐 나타납니다.</p>
       <p class="detail">← → 지점 이동 · G 지점 목록 · H 화면 표시 · R 첫 위치 · M 소리</p>
       <p id="credits" class="detail"></p>
     </article>
@@ -334,6 +335,6 @@ dialog select{max-width:80%;border:1px solid #afb7c45c;background:#25323b;color:
     window.addEventListener('unhandledrejection',e=>{if(!boot.hidden)failure(e.reason?.message)});
     window.loadWatch=setTimeout(()=>offerRetry(window.exhibitUI?.timeout||'전시장 골목을 준비하고 있어요. 평소보다 조금 더 걸리고 있어요.'),15000);
   </script>
-  <script src="./assets/main-KLGY7FC3.js"></script>
+  <script src="./assets/main-EYPI3573.js"></script>
 </body>
 </html>
