@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>오늘 서울은 하루종일 맑음 — 보내지 않은 답장</title>
+  <meta name="description" content="서울의 어느 겨울 골목. 모퉁이 빈 점포에 들어서면 세 풍경이 서로의 소리에 응답한다.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111824">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f6bc45' d='M2 28 6 3 30 28Z'/%3E%3C/svg%3E">
+  <style>*{box-sizing:border-box}
+:root{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#fff;--x:clamp(19px,3vw,52px);--y:clamp(20px,4vh,42px);color-scheme:dark}
+body,html,main,#world{margin:0;height:100%;width:100%;overflow:hidden;background:#131923}
+main,#world{position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
+#world{display:block;cursor:grab;outline:none}#world:active{cursor:grabbing}
+[hidden]{display:none!important}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#050b1759,transparent 17%,transparent 78%,#01081196),radial-gradient(ellipse at 50% 51%,transparent 50%,#08091925)}
+button{font:inherit;display:inline-flex;align-items:center;justify-content:center;background:none;color:inherit;border:none;cursor:pointer;padding:0;min-height:44px;min-width:44px;-webkit-tap-highlight-color:transparent}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+button:focus-visible,input:focus-visible{outline:2px solid #ffdf99;outline-offset:2px}
+header,.corner,#guide,#home,#toast{position:absolute;transition:opacity .4s;filter:drop-shadow(0 1px 4px #11182699)}
+header{top:max(var(--y),env(safe-area-inset-top));left:var(--x);right:var(--x);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+nav,#about{pointer-events:auto}
+nav{display:flex;align-items:center;gap:3px}nav button,form button,#home{border-radius:50%;background:#101a2438;backdrop-filter:blur(8px)}
+nav button:hover,form button:hover,#home:hover{background:#15191b99}
+#about{gap:13px;font-size:1.16rem;letter-spacing:-.04em;font-weight:550}
+.mark{display:inline-block;width:20px;height:23px;background:#ffd681;clip-path:polygon(0 99%,20% 0,100% 99%,0 99%,13% 91%,83% 91%,24% 24%,12% 99%)}
+#sound[aria-pressed=true] .muted,#sound[aria-pressed=false] .loud{display:none}
+#maxState{position:absolute;top:calc(100% + 8px);right:0;padding:5px 10px;color:#f0ede7;background:#111a24b8;border-radius:4px;font:600 .77rem ui-monospace,monospace;letter-spacing:.06em}
+#maxState.live{color:#ffda83}
+.corner{left:var(--x);bottom:max(var(--y),env(safe-area-inset-bottom));display:grid;gap:5px}
+.where,.day{display:flex;align-items:center;font-size:.9rem;gap:12px}
+.where{color:#fffef2;font-weight:520}
+#season{opacity:.72;border-left:1px solid #fff6;padding-left:12px}
+.day{gap:10px;min-height:28px}
+#clock{font:500 1rem/1 ui-monospace,monospace;font-variant-numeric:tabular-nums}#period{color:#ffdfaa}
+#guide{bottom:calc(var(--y) + 4px);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:13px;white-space:nowrap}
+#tip{font-size:.89rem;transition:opacity .6s;pointer-events:none}
+#walk{gap:10px;color:#182029;background:#faf7ed;border-radius:30px;min-height:50px;font-size:1rem;font-weight:600;padding:0 24px;box-shadow:0 3px 18px #0b111d33;transition:background .3s}
+#walk:hover{background:#ffdc96}
+#actions{display:flex;gap:9px;align-items:center}
+#navpoint,#handle{display:flex;align-items:center;font-size:.94rem;background:#15202cca;border-radius:26px;backdrop-filter:blur(8px)}
+#navpoint button{min-height:48px;border-radius:24px}
+#handle{position:absolute;left:var(--x);bottom:calc(110px + env(safe-area-inset-bottom));padding:0 17px;box-shadow:0 2px 10px #11182736}
+#navpoint button:hover,#handle:hover{background:#101c28e0;color:#ffdfaa}
+#shutter{position:absolute;inset:0;background:#10161d;pointer-events:none;opacity:0}
+#points{position:absolute;inset:0;pointer-events:none}
+.clear #points{display:none}
+#points button{position:absolute;left:0;top:0;transform:translate(-50%,-50%);pointer-events:auto;
+  border-radius:50%;touch-action:manipulation;width:var(--size);height:44px}
+#points button:before,#points button:after{content:'';position:absolute;border-radius:50%}
+#points button:before{width:100%;height:var(--height);border:2px solid #fff7df;
+  box-shadow:0 0 0 1px #17233273,0 3px 9px #0c111a42,inset 0 0 0 1px #09172d54;background:#18212e50}
+#points button:after{width:29%;height:calc(var(--height)*.35);background:#ffda85;box-shadow:0 0 4px #1b120d69}
+#points button span{display:none;position:absolute;bottom:94%;white-space:nowrap;border-radius:16px;
+  background:#111c2ee6;padding:6px 11px;font-size:.83rem;line-height:1.25;box-shadow:0 3px 9px #08162933}
+#points button:is(:hover,:focus-visible):before{border-color:#ffd277;background:#583e1f80}
+#points button:is(:hover,:focus-visible) span{display:block}
+#points button:active:before{background:#ffce76}
+#stops button[aria-current=true]{color:#ffda9d}
+#stops button[aria-current=true]:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:8px}
+#stops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;margin-top:20px}
+#stops button{justify-content:flex-start;border-top:1px solid #ffffff2b;line-height:1.5;font-size:.94rem;text-align:left;padding:8px 0}
+#stops button:hover{color:#ffda9d}
+#home{right:var(--x);bottom:var(--y);font-size:.92rem;gap:7px;padding:0 14px;border-radius:26px}
+#toast{bottom:26%;left:50%;transform:translateX(-50%);font-size:.95rem;background:#0d1821c9;padding:12px 20px;border-radius:24px;opacity:0;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1}
+#boot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:#f4f0df;line-height:1.8;background:#101922;text-align:center;padding:28px}
+#retry{padding:0 20px;border:1px solid #fff6;border-radius:30px}
+#message{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+#progress{width:min(49vw,210px);height:4px;accent-color:#ffd681;border:0;background:#ffffff25;border-radius:3px;overflow:hidden}
+#progress::-webkit-progress-bar{background:transparent}
+#progress::-webkit-progress-value{background:#ffd681;transition:width .2s}
+#progress::-moz-progress-bar{background:#ffd681}
+dialog{border:none;border-radius:3px;background:#17212af7;max-width:min(470px,94vw);padding:clamp(24px,4vw,44px);font-size:1rem;line-height:1.85;word-break:keep-all;color:#faf8f0}
+dialog::backdrop{background:#0b151d66;backdrop-filter:blur(5px)}dialog form{position:absolute;right:6px;top:6px}
+dialog h2{margin:6px 0 0;letter-spacing:-.05em;font-weight:500;font-size:1.4rem}
+dialog em{color:#f4ca83;font-style:normal}dialog p{margin:1.4em 0 0}dialog .detail{border-top:1px solid #fff3;padding-top:1.4em;color:#bdc4ca;font-size:.9rem}
+.clear :is(.shade,header,.corner,#guide,#home,#handle){opacity:0;pointer-events:none}
+@media(max-width:395px){nav button{min-width:39px}#about{flex:1}}
+@media(max-width:1100px){#tip{display:none}}
+@media(max-width:1100px){
+  :root{--x:16px;--y:16px}nav{gap:2px}#about{font-size:1rem;gap:7px}.mark{width:15px;height:18px}
+  #home{bottom:calc(105px + env(safe-area-inset-bottom));width:44px;padding:0}#home span{display:none}
+  #guide{bottom:max(var(--y),env(safe-area-inset-bottom));left:auto;right:var(--x);transform:none}
+  #walk{padding:0 15px;font-size:.94rem}
+  .where,.day{gap:7px}#period{display:none}
+}
+@media(max-width:580px){
+  header{align-items:flex-start}#about{max-width:46vw;text-align:left;line-height:1.4;text-wrap:balance}#about .mark{flex-shrink:0}
+  #guide{bottom:calc(68px + env(safe-area-inset-bottom))}
+  #actions{flex-direction:column-reverse;align-items:end;gap:6px}
+  #navpoint button{min-height:44px;font-size:.88rem}#handle{bottom:calc(70px + env(safe-area-inset-bottom));font-size:.88rem}
+  #stage #home{bottom:calc(124px + env(safe-area-inset-bottom));right:calc(var(--x) + 161px)}
+  .corner{bottom:calc(7px + env(safe-area-inset-bottom));right:var(--x);display:flex;justify-content:space-between}.where{font-size:.84rem}
+  #season{display:none}
+}
+@media(max-height:500px){#home{bottom:85px}#tip,.where{display:none}#walk{min-height:44px}}
+dialog{overflow-wrap:anywhere;overscroll-behavior:contain;user-select:text;-webkit-user-select:text}
+dialog:lang(zh),dialog:lang(ja){word-break:normal}
+dialog>form[method=dialog]{z-index:2}
+dialog select{max-width:80%;border:1px solid #afb7c45c;background:#25323b;color:#fff6df;min-height:38px;font:inherit;font-size:.9rem;border-radius:5px;padding:0 .4rem}
+#helpLanguage{margin-top:1.3rem}
+#viewPrint,.reader button{color:#f4ca83;font-size:.95rem;line-height:1.3}
+#viewPrint{margin:0 0 .4em 1.15em}
+#viewPrint:hover,.reader button:hover{text-decoration:underline}
+dialog.reading{max-width:96vw;padding:0;background:transparent;overflow:auto}
+.reading>form{top:auto;bottom:6px}
+.reading>form button{background:#131923b8}
+#paper canvas{width:min(94vw,56vh,590px);height:auto;display:block}
+.reader{display:flex;gap:10px;justify-content:space-around;padding:6px 56px 6px 12px;background:#111e2b}
+.reader button{word-break:normal;overflow-wrap:anywhere}
+#stage:has(#statement[open]) :is(.shade,header,.corner,#guide,#home,#points,#toast){visibility:hidden}
+#statement{
+  width:min(620px,92vw);max-width:none;height:min(88dvh,870px);max-height:none;
+  padding:0;overflow:hidden;touch-action:pan-y pinch-zoom;color:#142237;color-scheme:light;
+  background:#f4f2e9;border-radius:1px;box-shadow:0 6px 26px #0c16263b;
+  --inset:clamp(21px,5vw,44px)
+}
+#statement[open]{display:flex;flex-direction:column}
+#statement::backdrop{background:#10203324;backdrop-filter:none}
+#statementBody{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;outline:none;
+  padding:var(--inset);font-size:var(--type,1.125rem);line-height:1.82;letter-spacing:-.015em;
+  user-select:text;-webkit-user-select:text;touch-action:pan-y pinch-zoom}
+.printline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3em 1em;
+  font-weight:500;font-size:.875rem;line-height:1.35;padding-bottom:14px;border-bottom:1px solid}
+#statement h2{font-weight:650;font-size:1.35em;line-height:1.42;margin:1em 0}
+#statement p{margin:0 0 1.05em}
+#statementBody:after{content:'';display:block;width:3.1em;height:3px;background:#cb4829;margin-top:1.6em}
+#statement footer{flex:none;margin:auto var(--inset) 0;padding:7px 0 9px;border-top:1px solid #14223740;display:flex;align-items:center}
+#statement button{font-size:1rem;gap:2px;font-weight:550}
+#statement button:focus-visible{outline-color:#964124}
+#statement button:hover:enabled{color:#9b331b}
+#statement button:disabled{opacity:.34}
+#stepAway{margin-right:auto;text-align:left}
+#statement #larger{font-size:1.22rem}
+#statement button span{font-size:1rem}
+#location{max-width:24vw;line-height:1.3}
+@media(max-width:750px){#location{max-width:35vw}#season{display:none}#about{line-height:1.25;text-align:left}}
+@media(max-width:580px){
+  #stage #home{right:auto;left:var(--x)}
+  #location{max-width:51vw}
+  #about{max-width:calc(100vw - 270px);word-break:keep-all}
+  #about span:not(.mark){display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.9rem}
+  #toast{white-space:normal;width:max-content;max-width:94vw}
+}
+@media(max-width:375px){#about span:not(.mark){display:none}#about{flex:0 1 44px}}
+</style>
+</head>
+<body>
+  <main id="stage" aria-label="서울의 골목과 모퉁이 전시실">
+    <canvas id="world" tabindex="0" aria-label="서울의 골목. 드래그로 둘러보고 바닥을 누르거나 WASD로 걸어보세요."></canvas>
+    <div class="shade"></div>
+    <div id="points" role="group" aria-label="바닥 관람 지점"></div>
+    <div id="shutter"></div>
+    <header>
+      <button id="about" aria-label="작품 소개"><span class="mark"></span><span>오늘 서울은 하루종일 맑음</span></button>
+      <nav>
+        
+        <button id="sound" aria-pressed="false" title="소리 켜기" aria-label="소리 켜기"><svg viewBox="0 0 24 24"><path d="M2 9v6h4l5 4V5L6 9Z"/><path class="muted" d="m16 10 5 5m0-5-5 5"/><path class="loud" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+        <button id="help" aria-label="관람 방법" title="관람 방법"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.3 12 14m0 2.2v1.2"/></svg></button>
+        <button id="full" aria-label="전체 화면" title="전체 화면"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+      </nav>
+      <span id="maxState" role="status" hidden></span>
+    </header>
+    <div class="corner">
+      <div class="where"><span id="location">전시장 앞</span><span id="season">겨울</span></div>
+      <div class="day"><span>서울 시각</span><time id="clock"></time><span id="period"></span></div>
+    </div>
+    <div id="guide"><span id="tip">드래그로 둘러보기 · 원을 눌러 이동 · 바닥 클릭 또는 WASD로 걷기</span>
+      <div id="actions">
+        <button id="walk"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V4h12v16M9 20V6l7-2v16M13 12v2"/></svg><span>전시장 입장</span></button>
+        <div id="navpoint">
+          <button id="prev" aria-label="이전 지점"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+          <button id="lane">관람 지점</button>
+          <button id="next" aria-label="다음 지점"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <button id="home" aria-label="첫 위치로" title="첫 위치로"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg><span>첫 위치</span></button>
+    <button id="handle" hidden>유리문 열기</button>
+    <div id="toast" role="status"></div>
+    <div id="boot" role="status"><span class="mark"></span><span id="message">전시장 골목으로 가는 중</span><progress id="progress" aria-labelledby="message" max="100"></progress><button hidden id="retry">다시 열기</button></div>
+  <dialog id="statement" aria-labelledby="statementTitle">
+    <article id="statementBody" tabindex="0" autofocus>
+      <div class="printline"><span id="printPlace"></span><span id="printMedium"></span></div>
+      <h2 id="statementTitle"></h2>
+    </article>
+    <footer>
+      <button id="stepAway"></button>
+      <button id="smaller">A<span>−</span></button>
+      <button id="larger">A<span>+</span></button>
+    </footer>
+  </dialog>
+  <dialog id="info">
+    <form method="dialog"><button title="닫기" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></form>
+    <article id="story">
+      <button id="viewPrint"></button>
+      <h2>오늘 서울은 하루종일 맑음</h2><em>보내지 않은 답장</em>
+      <p>광주에서 강의를 마치고 혼자 돌아오던 밤, 내가 없는 서울의 하루가 궁금했다. 거기에도 불이 하나씩 켜지고 있었을까.</p>
+      <p>골목 모퉁이의 빈 가게에 세 풍경을 들였다. 저마다 다른 속도로 지나가는 빛이 한 음을 건네면, 다른 창이 잠시 뒤에 답한다. 내가 바라보지 않는 동안에도 그곳은 계속된다.</p>
+      <p class="detail">골목과 전시실은 사진과 평면도를 참고한 3D 재구성입니다. 점포의 내부와 치수는 추정했습니다. 웹 전시에서는 서울 TOPIS의 교통 CCTV 영상 변화를 분석해 소리를 만듭니다.</p>
+    </article>
+    <article id="print" hidden>
+      <div id="paper"></div>
+      <div class="reader"><button id="flip"></button><button id="read"></button></div>
+    </article>
+    <article id="letters" hidden></article>
+    <article id="how">
+      <h2>관람 방법</h2>
+      <p>화면을 끌어 둘러보세요. 바닥의 원을 누르면 그 위치에서 작품이나 건물을 바라봅니다. 다른 바닥을 누르거나 WASD·위아래 방향키로 걸을 수도 있어요.</p>
+      <p>골목에서는 전시장이 보이는 범위에서만 걸을 수 있어요. 이동하면 시선이 전시장으로 돌아옵니다. 멈춘 뒤 화면을 끌면 주변을 볼 수 있어요.</p>
+      <p>경동부동산 쪽에서 뒤를 돌아보면 차양 아래 파란 시트지가 붙은 유리문을 열어 볼 수 있어요. 가게는 외부에서만 관람합니다.</p>
+      <p>‘전시장 입장’ 또는 전시실 유리문을 누른 뒤 자유롭게 걸어보세요. 안쪽 문을 누르면 상가 공용 복도가 보입니다. 관람 구역은 문 앞까지입니다.</p>
+      <p>서울의 현재 시각에 따라 빛이 변합니다. 눈은 겨울을 가정한 연출입니다. 소리는 스피커 버튼으로 켜고 끕니다.</p>
+      <p class="detail">← → 지점 이동 · G 지점 목록 · H 화면 표시 · R 첫 위치 · M 소리</p>
+    </article>
+    <article id="places" hidden><h2>관람 지점</h2><div id="stops"></div></article>
+  </dialog>
+  </main>
+  <script>
+    const boot=document.getElementById('boot'),retry=document.getElementById('retry');
+    const fallback=new URL(location.href);
+    let safeMode=fallback.searchParams.get('quality')==='safe';
+    window.bootProgress=(percent,light)=>{
+      safeMode=light;
+      document.getElementById('progress').value=percent;
+    };
+    fallback.searchParams.set('quality','safe');
+    function offerRetry(text){
+      boot.hidden=false;
+      document.getElementById('message').textContent=text;
+      retry.textContent=safeMode?(window.exhibitUI?.retry||'다시 열기'):(window.exhibitUI?.lighter||'가볍게 열기');
+      retry.hidden=false;
+    }
+    function failure(reason){
+      clearTimeout(window.loadWatch);
+      offerRetry((window.exhibitUI?.error||'장면을 열지 못했어요.')+' '+(reason||''));
+    }
+    retry.onclick=()=>safeMode?location.reload():location.replace(fallback.href);
+    window.addEventListener('error', e=>{if(!boot.hidden)failure(e.message)});
+    window.addEventListener('unhandledrejection',e=>{if(!boot.hidden)failure(e.reason?.message)});
+    window.loadWatch=setTimeout(()=>offerRetry(window.exhibitUI?.timeout||'전시장 골목을 준비하고 있어요. 평소보다 조금 더 걸리고 있어요.'),15000);
+  </script>
+  <script src="./assets/main-4ILSSXGW.js"></script>
+</body>
+</html>
