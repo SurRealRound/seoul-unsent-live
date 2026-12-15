@@ -5,8 +5,8 @@
   <title>오늘 서울은 하루종일 맑음 — 보내지 않은 답장</title>
   <meta name="description" content="서울의 어느 겨울 골목. 모퉁이 빈 점포에 들어서면 세 풍경이 서로의 소리에 응답한다.">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#111824">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f6bc45' d='M2 28 6 3 30 28Z'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#10131c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%2310131c'/%3E%3Cpath fill='none' stroke='%2364ffcf' stroke-width='2' d='M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5'/%3E%3Ccircle cx='12' cy='12' r='2.8' fill='%23ffd681'/%3E%3C/svg%3E">
   <style>*{box-sizing:border-box}
 :root{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#fff;--x:clamp(19px,3vw,52px);--y:clamp(20px,4vh,42px);color-scheme:dark}
 body,html,main,#world{margin:0;height:100%;width:100%;overflow:hidden;background:#131923}
@@ -15,27 +15,28 @@ main,#world{position:relative;touch-action:none;user-select:none;-webkit-user-se
 [hidden]{display:none!important}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#050b1759,transparent 17%,transparent 78%,#01081196),radial-gradient(ellipse at 50% 51%,transparent 50%,#08091925)}
 button{font:inherit;display:inline-flex;align-items:center;justify-content:center;background:none;color:inherit;border:none;cursor:pointer;padding:0;min-height:44px;min-width:44px;-webkit-tap-highlight-color:transparent}
-svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round}
 button:focus-visible,input:focus-visible{outline:2px solid #ffdf99;outline-offset:2px}
 header,.corner,#guide,#home,#toast{position:absolute;transition:opacity .4s;filter:drop-shadow(0 1px 4px #11182699)}
 header{top:max(var(--y),env(safe-area-inset-top));left:var(--x);right:var(--x);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
 nav,#about{pointer-events:auto}
 nav{display:flex;align-items:center;gap:3px}nav button,form button,#home{border-radius:50%;background:#101a2438;backdrop-filter:blur(8px)}
 nav button:hover,form button:hover,#home:hover{background:#15191b99}
-#about{gap:13px;font-size:1.16rem;letter-spacing:-.04em;font-weight:550}
-.mark{display:inline-block;width:20px;height:23px;background:#ffd681;clip-path:polygon(0 99%,20% 0,100% 99%,0 99%,13% 91%,83% 91%,24% 24%,12% 99%)}
+#about{gap:13px;font-size:1.16rem;letter-spacing:-.04em;font-weight:350}
+.mark{width:22px;height:22px;color:#64ffcf;stroke-linecap:square;stroke-linejoin:miter}
+.mark circle{fill:#ffd681;stroke:none}
 #sound[aria-pressed=true] .muted,#sound[aria-pressed=false] .loud{display:none}
-#maxState{position:absolute;top:calc(100% + 8px);right:0;padding:5px 10px;color:#f0ede7;background:#111a24b8;border-radius:4px;font:600 .77rem ui-monospace,monospace;letter-spacing:.06em}
+#maxState{position:absolute;top:calc(100% + 8px);right:0;padding:5px 10px;color:#f0ede7;background:#111a24b8;border-radius:4px;font:400 .77rem ui-monospace,monospace;letter-spacing:.06em}
 #maxState.live{color:#ffda83}
 .corner{left:var(--x);bottom:max(var(--y),env(safe-area-inset-bottom));display:grid;gap:5px}
 .where,.day{display:flex;align-items:center;font-size:.9rem;gap:12px}
-.where{color:#fffef2;font-weight:520}
+.where{color:#fffef2;font-weight:350}
 #season{opacity:.72;border-left:1px solid #fff6;padding-left:12px}
 .day{gap:10px;min-height:28px}
-#clock{font:500 1rem/1 ui-monospace,monospace;font-variant-numeric:tabular-nums}#period{color:#ffdfaa}
+#clock{font:400 1rem/1 ui-monospace,monospace;font-variant-numeric:tabular-nums}#period{color:#ffdfaa}
 #guide{bottom:calc(var(--y) + 4px);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:13px;white-space:nowrap}
 #tip{font-size:.89rem;transition:opacity .6s;pointer-events:none}
-#walk{gap:10px;color:#182029;background:#faf7ed;border-radius:30px;min-height:50px;font-size:1rem;font-weight:600;padding:0 24px;box-shadow:0 3px 18px #0b111d33;transition:background .3s}
+#walk{gap:10px;color:#182029;background:#faf7ed;border-radius:30px;min-height:50px;font-size:1rem;font-weight:400;padding:0 24px;box-shadow:0 3px 18px #0b111d33;transition:background .3s}
 #walk:hover{background:#ffdc96}
 #actions{display:flex;gap:9px;align-items:center}
 #navpoint,#handle{display:flex;align-items:center;font-size:.94rem;background:#15202cca;border-radius:26px;backdrop-filter:blur(8px)}
@@ -64,22 +65,49 @@ nav button:hover,form button:hover,#home:hover{background:#15191b99}
 #home{right:var(--x);bottom:var(--y);font-size:.92rem;gap:7px;padding:0 14px;border-radius:26px}
 #toast{bottom:26%;left:50%;transform:translateX(-50%);font-size:.95rem;background:#0d1821c9;padding:12px 20px;border-radius:24px;opacity:0;pointer-events:none;white-space:nowrap}
 #toast.on{opacity:1}
-#boot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:#f4f0df;line-height:1.8;background:#101922;text-align:center;padding:28px}
+#boot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:#f4f0df;line-height:1.8;background:#10131c;text-align:center;padding:28px}
+#boot .mark{width:min(60vw,210px);height:auto;stroke-width:1.4}
+/* One phrase traced in two voices: a point of light and the frame following it. */
+@media(prefers-reduced-motion:no-preference){
+  #boot .mark>*{animation:trace 4s linear infinite}
+  #boot .mark circle:nth-of-type(1){animation-delay:-3.52s}
+  #boot .mark circle:nth-of-type(2){animation-delay:-3.64s}
+  #boot .mark circle:nth-of-type(3){animation-delay:-3.76s}
+  #boot .mark circle:nth-of-type(4){animation-delay:-3.88s}
+  #boot .mark path{animation-delay:-3.96s}
+}
+@keyframes trace{
+  0%,50%,100%{transform:translate(0,0)}
+  6.25%{transform:translate(25px,-12px)}
+  12.5%{transform:translate(46px,-17px)}
+  18.75%{transform:translate(60px,-12px)}
+  25%{transform:translate(65px,0)}
+  31.25%{transform:translate(60px,12px)}
+  37.5%{transform:translate(46px,17px)}
+  43.75%{transform:translate(25px,12px)}
+  56.25%{transform:translate(-25px,-12px)}
+  62.5%{transform:translate(-46px,-17px)}
+  68.75%{transform:translate(-60px,-12px)}
+  75%{transform:translate(-65px,0)}
+  81.25%{transform:translate(-60px,12px)}
+  87.5%{transform:translate(-46px,17px)}
+  93.75%{transform:translate(-25px,12px)}
+}
 #retry{padding:0 20px;border:1px solid #fff6;border-radius:30px}
 #message{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
-#progress{width:min(49vw,210px);height:4px;accent-color:#ffd681;border:0;background:#ffffff25;border-radius:3px;overflow:hidden}
+#progress{width:min(49vw,210px);height:2px;accent-color:#ffd681;border:0;background:#ffffff25;border-radius:3px;overflow:hidden}
 #progress::-webkit-progress-bar{background:transparent}
 #progress::-webkit-progress-value{background:#ffd681;transition:width .2s}
 #progress::-moz-progress-bar{background:#ffd681}
 dialog{border:none;border-radius:3px;background:#17212af7;max-width:min(470px,94vw);padding:clamp(24px,4vw,44px);font-size:1rem;line-height:1.85;word-break:keep-all;color:#faf8f0}
 dialog::backdrop{background:#0b151d66;backdrop-filter:blur(5px)}dialog form{position:absolute;right:6px;top:6px}
-dialog h2{margin:6px 0 0;letter-spacing:-.05em;font-weight:500;font-size:1.4rem}
+dialog h2{margin:6px 0 0;letter-spacing:-.05em;font-weight:350;font-size:1.4rem}
 dialog em{color:#f4ca83;font-style:normal}dialog p{margin:1.4em 0 0}dialog .detail{border-top:1px solid #fff3;padding-top:1.4em;color:#bdc4ca;font-size:.9rem}
 .clear :is(.shade,header,.corner,#guide,#home,#handle){opacity:0;pointer-events:none}
 @media(max-width:395px){nav button{min-width:39px}#about{flex:1}}
 @media(max-width:1100px){#tip{display:none}}
 @media(max-width:1100px){
-  :root{--x:16px;--y:16px}nav{gap:2px}#about{font-size:1rem;gap:7px}.mark{width:15px;height:18px}
+  :root{--x:16px;--y:16px}nav{gap:2px}#about{font-size:1rem;gap:7px}.mark{width:18px;height:18px}
   #home{bottom:calc(105px + env(safe-area-inset-bottom));width:44px;padding:0}#home span{display:none}
   #guide{bottom:max(var(--y),env(safe-area-inset-bottom));left:auto;right:var(--x);transform:none}
   #walk{padding:0 15px;font-size:.94rem}
@@ -122,12 +150,12 @@ dialog.reading{max-width:96vw;padding:0;background:transparent;overflow:auto}
   padding:var(--inset);font-size:var(--type,1.125rem);line-height:1.82;letter-spacing:-.015em;
   user-select:text;-webkit-user-select:text;touch-action:pan-y pinch-zoom}
 .printline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3em 1em;
-  font-weight:500;font-size:.875rem;line-height:1.35;padding-bottom:14px;border-bottom:1px solid}
-#statement h2{font-weight:650;font-size:1.35em;line-height:1.42;margin:1em 0}
+  font-weight:350;font-size:.875rem;line-height:1.35;padding-bottom:14px;border-bottom:1px solid}
+#statement h2{font-weight:400;font-size:1.35em;line-height:1.42;margin:1em 0}
 #statement p{margin:0 0 1.05em}
 #statementBody:after{content:'';display:block;width:3.1em;height:3px;background:#cb4829;margin-top:1.6em}
 #statement footer{flex:none;margin:auto var(--inset) 0;padding:7px 0 9px;border-top:1px solid #14223740;display:flex;align-items:center}
-#statement button{font-size:1rem;gap:2px;font-weight:550}
+#statement button{font-size:1rem;gap:2px;font-weight:350}
 #statement button:focus-visible{outline-color:#964124}
 #statement button:hover:enabled{color:#9b331b}
 #statement button:disabled{opacity:.34}
@@ -153,7 +181,10 @@ dialog.reading{max-width:96vw;padding:0;background:transparent;overflow:auto}
     <div id="points" role="group" aria-label="바닥 관람 지점"></div>
     <div id="shutter"></div>
     <header>
-      <button id="about" aria-label="작품 소개"><span class="mark"></span><span>오늘 서울은 하루종일 맑음</span></button>
+      <button id="about" aria-label="작품 소개">
+        <svg class="mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="2.8"/></svg>
+        <span>오늘 서울은 하루종일 맑음</span>
+      </button>
       <nav>
         
         <button id="sound" aria-pressed="false" title="소리 켜기" aria-label="소리 켜기"><svg viewBox="0 0 24 24"><path d="M2 9v6h4l5 4V5L6 9Z"/><path class="muted" d="m16 10 5 5m0-5-5 5"/><path class="loud" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
@@ -179,7 +210,19 @@ dialog.reading{max-width:96vw;padding:0;background:transparent;overflow:auto}
     <button id="home" aria-label="첫 위치로" title="첫 위치로"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg><span>첫 위치</span></button>
     <button id="handle" hidden>유리문 열기</button>
     <div id="toast" role="status"></div>
-    <div id="boot" role="status"><span class="mark"></span><span id="message">전시장 골목으로 가는 중</span><progress id="progress" aria-labelledby="message" max="100"></progress><button hidden id="retry">다시 열기</button></div>
+    <div id="boot" role="status">
+      <svg class="mark" aria-hidden="true" viewBox="-100 -44 200 88">
+        <circle r="1.1" opacity=".14"/>
+        <circle r="1.4" opacity=".25"/>
+        <circle r="1.7" opacity=".42"/>
+        <circle r="2" opacity=".66"/>
+        <circle r="3.3"/>
+        <path d="M-15 -6v-7h8m14 0h8v7m0 12v7h-8m-14 0h-8V6"/>
+      </svg>
+      <span id="message">전시장 골목으로 가는 중</span>
+      <progress id="progress" aria-labelledby="message" max="100"></progress>
+      <button hidden id="retry">다시 열기</button>
+    </div>
   <dialog id="statement" aria-labelledby="statementTitle">
     <article id="statementBody" tabindex="0" autofocus>
       <div class="printline"><span id="printPlace"></span><span id="printMedium"></span></div>
@@ -212,7 +255,7 @@ dialog.reading{max-width:96vw;padding:0;background:transparent;overflow:auto}
       <p>경동부동산 쪽에서 뒤를 돌아보면 차양 아래 파란 시트지가 붙은 유리문을 열어 볼 수 있어요. 가게는 외부에서만 관람합니다.</p>
       <p>‘전시장 입장’ 또는 전시실 유리문을 누른 뒤 자유롭게 걸어보세요. 안쪽 문을 누르면 상가 공용 복도가 보입니다. 관람 구역은 문 앞까지입니다.</p>
       <p>서울의 현재 시각에 따라 빛이 변합니다. 눈은 겨울을 가정한 연출입니다. 소리는 스피커 버튼으로 켜고 끕니다.</p>
-      <p>민트색 괄호는 움직임, 노란 빛살은 주변보다 밝은 곳, 분홍색 동심원은 색 차이를 짚어요. 01–12는 화면 구역이고, 선 끝에는 연주한 음과 길이(ms)가 나타나요.</p>
+      <p>움직이는 차를 민트색 괄호가 따라갑니다. 음이 울리면 그 곁에 음이름이 잠깐 나타납니다.</p>
       <p class="detail">← → 지점 이동 · G 지점 목록 · H 화면 표시 · R 첫 위치 · M 소리</p>
     </article>
     <article id="places" hidden><h2>관람 지점</h2><div id="stops"></div></article>
@@ -242,6 +285,6 @@ dialog.reading{max-width:96vw;padding:0;background:transparent;overflow:auto}
     window.addEventListener('unhandledrejection',e=>{if(!boot.hidden)failure(e.reason?.message)});
     window.loadWatch=setTimeout(()=>offerRetry(window.exhibitUI?.timeout||'전시장 골목을 준비하고 있어요. 평소보다 조금 더 걸리고 있어요.'),15000);
   </script>
-  <script src="./assets/main-KEQ4BAH4.js"></script>
+  <script src="./assets/main-PFLHRL4C.js"></script>
 </body>
 </html>
