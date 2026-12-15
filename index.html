@@ -128,40 +128,47 @@ dialog:lang(zh),dialog:lang(ja){word-break:normal}
 dialog>form[method=dialog]{z-index:2}
 dialog select{max-width:80%;border:1px solid #afb7c45c;background:#25323b;color:#fff6df;min-height:38px;font:inherit;font-size:.9rem;border-radius:5px;padding:0 .4rem}
 #helpLanguage{margin-top:1.3rem}
-#viewPrint,.reader button{color:#f4ca83;font-size:.95rem;line-height:1.3}
-#viewPrint{margin:0 0 .4em 1.15em}
-#viewPrint:hover,.reader button:hover{text-decoration:underline}
-dialog.reading{max-width:96vw;padding:0;background:transparent;overflow:auto}
-.reading>form{top:auto;bottom:6px}
-.reading>form button{background:#131923b8}
-#paper canvas{width:min(94vw,56vh,590px);height:auto;display:block}
-.reader{display:flex;gap:10px;justify-content:space-around;padding:6px 56px 6px 12px;background:#111e2b}
-.reader button{word-break:normal;overflow-wrap:anywhere}
-#stage:has(#statement[open]) :is(.shade,header,.corner,#guide,#home,#points,#toast){visibility:hidden}
+#stage:has(#statement[open]) :is(.shade,header,.corner,#guide,#home,#handle,#points,#toast){visibility:hidden}
 #statement{
-  width:min(620px,92vw);max-width:none;height:min(88dvh,870px);max-height:none;
-  padding:0;overflow:hidden;touch-action:pan-y pinch-zoom;color:#142237;color-scheme:light;
-  background:#f4f2e9;border-radius:1px;box-shadow:0 6px 26px #0c16263b;
-  --inset:clamp(21px,5vw,44px)
+  --clearance:calc(84px + env(safe-area-inset-top) + env(safe-area-inset-bottom));
+  width:min(620px,92vw,calc((100vh - var(--clearance)) * .7072));
+  width:min(620px,92vw,calc((100dvh - var(--clearance)) * .7072));
+  max-width:none;max-height:none;padding:0;overflow:visible;touch-action:pan-y pinch-zoom;
+  background:none;perspective:1600px;transform-origin:center calc(50% - 28px);
 }
-#statement[open]{display:flex;flex-direction:column}
-#statement::backdrop{background:#10203324;backdrop-filter:none}
-#statementBody{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;outline:none;
-  padding:var(--inset);font-size:var(--type,1.125rem);line-height:1.82;letter-spacing:-.015em;
+#statement::backdrop{background:#060e19a8;backdrop-filter:blur(3px)}
+#paper{position:relative;aspect-ratio:1000/1414;transform-style:preserve-3d}
+#statement.reverse #paper{transform:rotateY(180deg)}
+@media(prefers-reduced-motion:no-preference){
+  #statement[open] #paper{transition:transform .58s cubic-bezier(.4,.08,.18,1)}
+}
+#paper>*{position:absolute;inset:0;width:100%;height:100%;border-radius:1px;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 6px 28px #03091055}
+#cover{display:block;background:#10131c;transform:rotateY(0deg)}
+#cover canvas{width:100%;height:100%;display:block}
+#statementBody{transform:rotateY(180deg);color:#142237;color-scheme:light;background:#f4f2e9;
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;outline:none;
+  padding:clamp(18px,6.5%,40px);font-size:var(--type,1.125rem);line-height:1.75;letter-spacing:-.015em;
   user-select:text;-webkit-user-select:text;touch-action:pan-y pinch-zoom}
 .printline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3em 1em;
   font-weight:350;font-size:.875rem;line-height:1.35;padding-bottom:14px;border-bottom:1px solid}
 #statement h2{font-weight:400;font-size:1.35em;line-height:1.42;margin:1em 0}
 #statement p{margin:0 0 1.05em}
 #statementBody:after{content:'';display:block;width:3.1em;height:3px;background:#cb4829;margin-top:1.6em}
-#statement footer{flex:none;margin:auto var(--inset) 0;padding:7px 0 9px;border-top:1px solid #14223740;display:flex;align-items:center}
-#statement button{font-size:1rem;gap:2px;font-weight:350}
-#statement button:focus-visible{outline-color:#964124}
-#statement button:hover:enabled{color:#9b331b}
-#statement button:disabled{opacity:.34}
-#stepAway{margin-right:auto;text-align:left}
+#statement footer{display:flex;align-items:center;margin:10px auto 0;background:#101a25cc;
+  padding:1px 5px;border-radius:25px;width:max-content;user-select:none;-webkit-user-select:none}
+#statement footer button{font-size:.95rem;gap:2px;font-weight:350;border-radius:24px}
+#statement #flip{gap:8px;padding:0 14px;white-space:nowrap}
 #statement #larger{font-size:1.22rem}
-#statement button span{font-size:1rem}
+#statement footer button span{font-size:.95rem}
+#statement footer button:hover:enabled{color:#ffdf99}
+#statement footer button:disabled{opacity:.34}
+@media(max-height:510px) and (orientation:landscape){
+  #statement{width:min(61vw,calc((100dvh - 32px) * .7072));transform-origin:center}
+  #statement footer{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);margin:0;flex-direction:column}
+  #statement #flip{padding:0}
+  #flip span{position:absolute;clip-path:inset(50%)}
+}
 #location{max-width:24vw;line-height:1.3}
 @media(max-width:750px){#location{max-width:35vw}#season{display:none}#about{line-height:1.25;text-align:left}}
 @media(max-width:580px){
@@ -181,7 +188,7 @@ dialog.reading{max-width:96vw;padding:0;background:transparent;overflow:auto}
     <div id="points" role="group" aria-label="바닥 관람 지점"></div>
     <div id="shutter"></div>
     <header>
-      <button id="about" aria-label="작품 소개">
+      <button id="about" aria-label="전시 포스터" aria-haspopup="dialog">
         <svg class="mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="2.8"/></svg>
         <span>오늘 서울은 하루종일 맑음</span>
       </button>
@@ -223,30 +230,23 @@ dialog.reading{max-width:96vw;padding:0;background:transparent;overflow:auto}
       <progress id="progress" aria-labelledby="message" max="100"></progress>
       <button hidden id="retry">다시 열기</button>
     </div>
-  <dialog id="statement" aria-labelledby="statementTitle">
-    <article id="statementBody" tabindex="0" autofocus>
-      <div class="printline"><span id="printPlace"></span><span id="printMedium"></span></div>
-      <h2 id="statementTitle"></h2>
-    </article>
+  <dialog id="statement">
+    <div id="paper">
+      <button id="cover" tabindex="-1"></button>
+      <article id="statementBody" tabindex="0">
+        <div class="printline"><span id="printPlace"></span><span id="printMedium"></span></div>
+        <h2 id="statementTitle"></h2>
+      </article>
+    </div>
     <footer>
-      <button id="stepAway"></button>
+      <button id="flip" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H5v18h3m8-18h3v18h-3M12 2v20M2 11c0 4 20 4 20 0m-3-2 3 2-1 3"/></svg><span></span></button>
       <button id="smaller">A<span>−</span></button>
       <button id="larger">A<span>+</span></button>
+      <button id="stepAway"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
     </footer>
   </dialog>
   <dialog id="info">
     <form method="dialog"><button title="닫기" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></form>
-    <article id="story">
-      <button id="viewPrint"></button>
-      <h2>오늘 서울은 하루종일 맑음</h2><em>보내지 않은 답장</em>
-      <p>광주에서 강의를 마치고 혼자 돌아오던 밤, 내가 없는 서울의 하루가 궁금했다. 거기에도 불이 하나씩 켜지고 있었을까.</p>
-      <p>골목 모퉁이의 빈 가게에 세 풍경을 들였다. 저마다 다른 속도로 지나가는 빛이 한 음을 건네면, 다른 창이 잠시 뒤에 답한다. 내가 바라보지 않는 동안에도 그곳은 계속된다.</p>
-      <p class="detail">골목과 전시실은 사진과 평면도를 참고한 3D 재구성입니다. 점포의 내부와 치수는 추정했습니다. 웹 전시에서는 서울 TOPIS의 교통 CCTV 영상 변화를 분석해 소리를 만듭니다.</p>
-    </article>
-    <article id="print" hidden>
-      <div id="paper"></div>
-      <div class="reader"><button id="flip"></button><button id="read"></button></div>
-    </article>
     <article id="letters" hidden></article>
     <article id="how">
       <h2>관람 방법</h2>
@@ -257,6 +257,7 @@ dialog.reading{max-width:96vw;padding:0;background:transparent;overflow:auto}
       <p>서울의 현재 시각에 따라 빛이 변합니다. 눈은 겨울을 가정한 연출입니다. 소리는 스피커 버튼으로 켜고 끕니다.</p>
       <p>움직이는 차를 민트색 괄호가 따라갑니다. 음이 울리면 그 곁에 음이름이 잠깐 나타납니다.</p>
       <p class="detail">← → 지점 이동 · G 지점 목록 · H 화면 표시 · R 첫 위치 · M 소리</p>
+      <p id="credits" class="detail"></p>
     </article>
     <article id="places" hidden><h2>관람 지점</h2><div id="stops"></div></article>
   </dialog>
@@ -285,6 +286,6 @@ dialog.reading{max-width:96vw;padding:0;background:transparent;overflow:auto}
     window.addEventListener('unhandledrejection',e=>{if(!boot.hidden)failure(e.reason?.message)});
     window.loadWatch=setTimeout(()=>offerRetry(window.exhibitUI?.timeout||'전시장 골목을 준비하고 있어요. 평소보다 조금 더 걸리고 있어요.'),15000);
   </script>
-  <script src="./assets/main-KFYUKNIK.js"></script>
+  <script src="./assets/main-YZ4ZNCJP.js"></script>
 </body>
 </html>
