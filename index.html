@@ -33,7 +33,9 @@ nav button:hover,form button:hover,#home:hover{background:#15191b99}
 .where{color:#fffef2;font-weight:350}
 #season{opacity:.72;border-left:1px solid #fff6;padding-left:12px}
 .day{gap:10px;min-height:28px}
-#clock{font:400 1rem/1 ui-monospace,monospace;font-variant-numeric:tabular-nums}#period{color:#ffdfaa}
+#clock{display:inline-flex;gap:.38rem;align-items:baseline;white-space:nowrap;font-size:.88rem}
+#clock span:last-child{font:400 1rem/1 ui-monospace,monospace;font-variant-numeric:tabular-nums;text-align:right;min-width:5ch}
+#period{color:#ffdfaa}
 #guide{bottom:calc(var(--y) + 4px);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:13px;white-space:nowrap}
 #tip{font-size:.89rem;transition:opacity .6s;pointer-events:none}
 #walk{gap:10px;color:#182029;background:#faf7ed;border-radius:30px;min-height:50px;font-size:1rem;font-weight:400;padding:0 24px;box-shadow:0 3px 18px #0b111d33;transition:background .3s}
@@ -286,6 +288,6 @@ dialog select{max-width:80%;border:1px solid #afb7c45c;background:#25323b;color:
     window.addEventListener('unhandledrejection',e=>{if(!boot.hidden)failure(e.reason?.message)});
     window.loadWatch=setTimeout(()=>offerRetry(window.exhibitUI?.timeout||'전시장 골목을 준비하고 있어요. 평소보다 조금 더 걸리고 있어요.'),15000);
   </script>
-  <script src="./assets/main-POWP3IYO.js"></script>
+  <script src="./assets/main-4CDPM66P.js"></script>
 </body>
 </html>
