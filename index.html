@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" translate="no" class="notranslate">
 <head>
   <meta charset="utf-8">
+  <meta name="google" content="notranslate">
   <title>오늘 서울은 하루종일 맑음 — 보내지 않은 답장</title>
   <meta name="description" content="어느 겨울 골목. 모퉁이 빈 점포에 들어서면 세 풍경이 서로의 소리에 응답한다.">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -157,7 +158,8 @@ dialog select{max-width:80%;border:1px solid #afb7c45c;background:#25323b;color:
   user-select:text;-webkit-user-select:text;touch-action:pan-y pinch-zoom}
 .printline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3em 1em;
   font-weight:350;font-size:.875rem;line-height:1.35;padding-bottom:14px;border-bottom:1px solid}
-#statement h2{font-family:ExhibitTitle,serif;font-weight:400;font-size:1.35em;line-height:1.42;margin:1em 0;letter-spacing:normal}
+#statement h2{font-weight:400;font-size:1.35em;line-height:1.42;margin:1em 0;letter-spacing:normal}
+#statement:lang(ko) h2{letter-spacing:-.035em}
 #printPlace{font-family:ExhibitMono,monospace;letter-spacing:normal}
 #statement p{margin:0 0 1.05em}
 #statementBody:after{content:'';display:block;width:3.1em;height:3px;background:#cb4829;margin-top:1.6em}
@@ -169,6 +171,20 @@ dialog select{max-width:80%;border:1px solid #afb7c45c;background:#25323b;color:
 #statement footer button span{font-size:.95rem}
 #statement footer button:hover:enabled{color:#ffdf99}
 #statement footer button:disabled{opacity:.34}
+.language{position:relative;display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:50%}
+nav .language{background:#101a2438;backdrop-filter:blur(8px)}
+.language:hover{color:#ffdf99;background:#15191b99}
+.language:focus-within{outline:2px solid #ffdf99}
+.language select{position:absolute;inset:0;width:100%;max-width:none;height:100%;opacity:0;cursor:pointer;font-size:16px}
+#contact{display:inline-block;font-size:.94rem;color:#ffda9d;text-underline-offset:4px;padding:.55em 0}
+@media(max-width:425px) and (orientation:portrait){
+  #statement.reverse #flip{padding:0 9px}
+  #statement.reverse #flip svg{display:none}
+}
+@media(max-width:355px) and (orientation:portrait){
+  #statement.reverse #flip svg{display:block}
+  #statement.reverse #flip span{position:absolute;clip-path:inset(50%)}
+}
 @media(max-height:510px) and (orientation:landscape){
   #statement{width:min(61vw,calc((100dvh - 32px) * .7072));transform-origin:center}
   #statement footer{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);margin:0;flex-direction:column}
@@ -180,11 +196,20 @@ dialog select{max-width:80%;border:1px solid #afb7c45c;background:#25323b;color:
 @media(max-width:580px){
   #stage #home{right:auto;left:var(--x)}
   #location{max-width:51vw}
-  #about{max-width:calc(100vw - 270px);word-break:keep-all}
-  #about span:not(.mark){display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.9rem}
+  header{gap:8px}
+  #about{flex:0 1 auto;min-width:0;max-width:51vw}
+  #about:lang(ko){word-break:keep-all}
+  #about span:not(.mark){min-width:0;font-size:.9rem;overflow-wrap:anywhere}
   #toast{white-space:normal;width:max-content;max-width:94vw}
 }
-@media(max-width:375px){#about span:not(.mark){display:none}#about{flex:0 1 44px}}
+@media(max-width:374px){
+  #about span:not(.mark){font-size:.8rem}
+  #about .mark{display:none}
+}
+@media(max-width:350px){
+  #about:has(+nav #write) span:not(.mark){display:none}
+  #about:has(+nav #write) .mark{display:block}
+}
 
 /* One thumb row above the location/time line. Keep gaps open to the street. */
 @media(max-width:580px) and (orientation:portrait){
@@ -229,6 +254,10 @@ dialog select{max-width:80%;border:1px solid #afb7c45c;background:#25323b;color:
         <span>오늘 서울은 하루종일 맑음</span>
       </button>
       <nav>
+        <label class="language">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.5q7 3 14 0M5 17.5q7-3 14 0"/></svg>
+          <select id="language" aria-label="언어"></select>
+        </label>
         
         <button id="sound" aria-pressed="false" title="소리 켜기" aria-label="소리 켜기"><svg viewBox="0 0 24 24"><path d="M2 9v6h4l5 4V5L6 9Z"/><path class="muted" d="m16 10 5 5m0-5-5 5"/><path class="loud" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
         <button id="help" aria-label="관람 방법" title="관람 방법"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.3 12 14m0 2.2v1.2"/></svg></button>
@@ -284,6 +313,7 @@ dialog select{max-width:80%;border:1px solid #afb7c45c;background:#25323b;color:
       <article id="statementBody" tabindex="0">
         <div class="printline"><span id="printPlace"></span><span id="printMedium"></span></div>
         <h2 id="statementTitle"></h2>
+        <div id="paragraphs"></div>
       </article>
     </div>
     <footer>
@@ -298,6 +328,7 @@ dialog select{max-width:80%;border:1px solid #afb7c45c;background:#25323b;color:
     <article id="letters" hidden></article>
     <article id="how">
       <h2>관람 방법</h2>
+      <select id="helpLanguage" aria-label="언어"></select>
       <div id="symbols"></div>
       <p>화면을 끌어 둘러보세요. 바닥의 원을 누르면 그 위치에서 작품이나 건물을 바라봅니다. 다른 바닥을 누르거나 WASD·위아래 방향키로 걸을 수도 있어요.</p>
       <p>골목에서는 전시장이 보이는 범위에서만 걸을 수 있어요. 이동하면 시선이 전시장으로 돌아옵니다. 멈춘 뒤 화면을 끌면 주변을 볼 수 있어요.</p>
@@ -307,6 +338,7 @@ dialog select{max-width:80%;border:1px solid #afb7c45c;background:#25323b;color:
       <p>민트색 괄호가 움직이는 차를 따라갑니다. 차의 움직임이 음을 내면 괄호가 빨갛게 바뀌고 그 옆에 음이름이 잠깐 나타납니다.</p>
       <p class="detail">← → 지점 이동 · G 지점 목록 · H 화면 표시 · R 첫 위치 · M 소리</p>
       <p id="credits" class="detail"></p>
+      <a id="contact" href="mailto:surrealround@gmail.com">surrealround@gmail.com</a>
     </article>
     <article id="places" hidden><h2>관람 지점</h2><div id="stops"></div></article>
   </dialog>
@@ -335,6 +367,6 @@ dialog select{max-width:80%;border:1px solid #afb7c45c;background:#25323b;color:
     window.addEventListener('unhandledrejection',e=>{if(!boot.hidden)failure(e.reason?.message)});
     window.loadWatch=setTimeout(()=>offerRetry(window.exhibitUI?.timeout||'전시장 골목을 준비하고 있어요. 평소보다 조금 더 걸리고 있어요.'),15000);
   </script>
-  <script src="./assets/main-EYPI3573.js"></script>
+  <script src="./assets/main-Y3P2NFTU.js"></script>
 </body>
 </html>
