@@ -73,32 +73,18 @@ nav button:hover,form button:hover,#home:hover{background:#15191b99}
 #toast{bottom:26%;left:50%;transform:translateX(-50%);font-size:.95rem;background:#0d1821c9;padding:12px 20px;border-radius:24px;opacity:0;pointer-events:none;white-space:nowrap}
 #toast.on{opacity:1}
 #boot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:#f4f0df;line-height:1.8;background:#10131c;text-align:center;padding:28px}
-#boot .mark{width:min(60vw,210px);height:auto;stroke-width:1.4}
-/* One phrase traced in two voices: a point of light and the frame following it. */
+#boot .mark{width:min(60vw,210px);height:auto;stroke-width:1.2}
+/* The target moves first. Each hold lets the tracker catch up and lock. */
 @media(prefers-reduced-motion:no-preference){
-  #boot .mark>*{animation:trace 4s linear infinite}
-  #boot .mark circle:nth-of-type(1){animation-delay:-3.52s}
-  #boot .mark circle:nth-of-type(2){animation-delay:-3.64s}
-  #boot .mark circle:nth-of-type(3){animation-delay:-3.76s}
-  #boot .mark circle:nth-of-type(4){animation-delay:-3.88s}
-  #boot .mark path{animation-delay:-3.96s}
+  #boot .mark>*{animation:bootTrack 4.6s cubic-bezier(.42,0,.18,1) infinite}
+  #boot .mark path{animation-delay:185ms}
 }
-@keyframes trace{
-  0%,50%,100%{transform:translate(0,0)}
-  6.25%{transform:translate(25px,-12px)}
-  12.5%{transform:translate(46px,-17px)}
-  18.75%{transform:translate(60px,-12px)}
-  25%{transform:translate(65px,0)}
-  31.25%{transform:translate(60px,12px)}
-  37.5%{transform:translate(46px,17px)}
-  43.75%{transform:translate(25px,12px)}
-  56.25%{transform:translate(-25px,-12px)}
-  62.5%{transform:translate(-46px,-17px)}
-  68.75%{transform:translate(-60px,-12px)}
-  75%{transform:translate(-65px,0)}
-  81.25%{transform:translate(-60px,12px)}
-  87.5%{transform:translate(-46px,17px)}
-  93.75%{transform:translate(-25px,12px)}
+@keyframes bootTrack{
+  0%,93%,100%{transform:translate(0,0)}
+  14%,22%{transform:translate(60px,-10px)}
+  34%,40%{transform:translate(12px,2px)}
+  57%,65%{transform:translate(-56px,14px)}
+  74%,80%{transform:translate(-56px,-14px)}
 }
 #retry{padding:0 20px;border:1px solid #fff6;border-radius:30px}
 #message{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
@@ -331,11 +317,7 @@ nav .language{background:#101a2438;backdrop-filter:blur(8px)}
     <div id="toast" role="status"></div>
     <div id="boot" role="status">
       <svg class="mark" aria-hidden="true" viewBox="-100 -44 200 88">
-        <circle r="1.1" opacity=".14"/>
-        <circle r="1.4" opacity=".25"/>
-        <circle r="1.7" opacity=".42"/>
-        <circle r="2" opacity=".66"/>
-        <circle r="3.3"/>
+        <circle r="3.8"/>
         <path d="M-15 -6v-7h8m14 0h8v7m0 12v7h-8m-14 0h-8V6"/>
       </svg>
       <span id="message">전시장 골목으로 가는 중</span>
@@ -367,7 +349,6 @@ nav .language{background:#101a2438;backdrop-filter:blur(8px)}
       <div id="symbols"></div>
       <p>화면을 끌어 둘러보세요. 바닥의 원을 누르면 그 위치에서 작품이나 건물을 바라봅니다. 다른 바닥을 누르거나 WASD·위아래 방향키로 걸을 수도 있어요.</p>
       <p>골목에서는 전시장이 보이는 범위에서만 걸을 수 있어요. 이동하면 시선이 전시장으로 돌아옵니다. 멈춘 뒤 화면을 끌면 주변을 볼 수 있어요.</p>
-      <p>경동부동산 쪽에서 뒤를 돌아보면 차양 아래 파란 시트지가 붙은 유리문을 열어 볼 수 있어요. 가게는 외부에서만 관람합니다.</p>
       <p>‘전시장 입장’ 또는 전시실 유리문을 누른 뒤 자유롭게 걸어보세요. 안쪽 문을 누르면 상가 공용 복도가 보입니다. 관람 구역은 문 앞까지입니다.</p>
       <p>시간에 따라 골목의 빛이 달라집니다. 눈은 겨울을 가정한 연출입니다. 소리는 스피커 버튼으로 켜고 끕니다.</p>
       <p>민트색 괄호가 움직이는 차를 따라갑니다. 차의 움직임이 음을 내면 괄호가 빨갛게 바뀌고 그 옆에 음이름이 잠깐 나타납니다.</p>
@@ -402,6 +383,6 @@ nav .language{background:#101a2438;backdrop-filter:blur(8px)}
     window.addEventListener('unhandledrejection',e=>{if(!boot.hidden)failure(e.reason?.message)});
     window.loadWatch=setTimeout(()=>offerRetry(window.exhibitUI?.timeout||'전시장 골목을 준비하고 있어요. 평소보다 조금 더 걸리고 있어요.'),15000);
   </script>
-  <script src="./assets/main-MMNBO3IM.js"></script>
+  <script src="./assets/main-7HX2WV2P.js"></script>
 </body>
 </html>
