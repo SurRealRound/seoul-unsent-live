@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101721">
+<title>오늘 서울은 하루종일 맑음 · VR</title>
+<style>*{box-sizing:border-box}
+:root{font:400 16px/1.55 system-ui,sans-serif;color:#faf8ed;background:#101721;color-scheme:dark}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(90deg,#080f1de8 0%,#0b121f75 58%,#1017200d),linear-gradient(0deg,#080f1df2,transparent 62%),url(./assets/yellow-corner.jpg) 51% center/cover}
+header,main{padding:clamp(24px,5vw,84px)}
+header,.links,.line{display:flex;align-items:center;gap:14px}
+header{font-size:17px;padding-top:clamp(22px,3vw,48px);padding-bottom:20px}
+svg{width:26px;fill:none;stroke:#89efd3;stroke-width:1.5}circle{stroke:none;fill:#ffda7f}
+select,a,button{font:inherit;border:none;border-radius:40px;color:inherit;background:#111a28c9;cursor:pointer;text-decoration:none}
+select{margin-left:auto;padding:10px;font-size:14px}
+main{margin-top:auto;max-width:52em}
+.line{font:14px monospace;letter-spacing:.13em;color:#b7f4e4}
+span{padding:1px 7px;border:1px solid;border-radius:5px}
+h1{font-weight:400;font-size:clamp(34px,5vw,78px);line-height:1.16;letter-spacing:-.046em;margin:.34em 0 .48em;white-space:pre-line}
+p,#status{max-width:32em;word-break:keep-all;text-wrap:pretty}
+#status{color:#ffdf94;margin-top:12px}
+.links{margin-top:24px;flex-wrap:wrap;gap:12px}
+a,button{display:inline-block;padding:.84em 1.5em}
+button[hidden]{display:none}
+button:disabled{opacity:.55;cursor:wait}
+.primary{background:#faf8ed;color:#101721}
+a:hover,button:enabled:hover{background:#b7f4e4;color:#101721}
+@media(max-width:600px){body{background-position:60% center}.links{font-size:15px}a,button{padding:.82em 1.12em}}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 11V3H11 M21 3H29V11 M29 21V29H21 M11 29H3V21"/><circle cx="16" cy="16" r="4"/></svg>
+  SurRealRound
+  <select id="language" aria-label="Language"></select>
+</header>
+<main>
+  <div class="line">YELLOW CORNER <span>VR</span></div>
+  <h1 id="title">오늘 서울은<br>하루종일 맑음</h1>
+  <p id="hint"></p>
+  <div id="status" role="status"></div>
+  <div class="links">
+    <button id="enter" disabled>VR</button>
+    <a id="web" href="../">일반 전시 보기</a>
+  </div>
+</main>
+<script type="module" src="./lobby-2BSXNT2L.js"></script>
+</body></html>
