@@ -142,10 +142,9 @@ dialog>form[method=dialog]{z-index:2}
 .destinations svg{box-sizing:content-box;width:21px;height:21px;padding:12px;border-radius:50%;stroke-width:1.45;background:#ffffff12}
 .destinations :is(a,button):is(:hover,:focus-visible) svg{background:#fff2;color:#ffda85}
 #copyLink svg{background:#ffda85;color:#17212a}
-#shareStatus:not(:empty),#openInstagram{margin-top:16px;line-height:1.5;font-size:.9rem;color:#ffda85}
+#shareStatus:not(:empty){margin-top:16px;line-height:1.5;font-size:.9rem;color:#ffda85}
 #manualLink{width:100%;margin-top:8px;padding:9px;background:#0a141c;color:#fff;border:0;font-size:16px;user-select:text;-webkit-user-select:text}
-#openInstagram{display:inline-flex;align-items:center;min-height:44px;margin-top:0;text-underline-offset:4px}
-@media(max-width:360px){.destinations:has(#shareInstagram:not([hidden])){grid-auto-flow:row;grid-template-columns:repeat(2,1fr);row-gap:14px}}
+@media(max-width:360px){.destinations:has(#systemShare:not([hidden])){grid-auto-flow:row;grid-template-columns:repeat(2,1fr);row-gap:14px}}
 @media(max-height:535px){#sharing img{display:none}}
 #symbols{display:none}
 #stage:has(#statement[open]) :is(.shade,header,.corner,#guide,#home,#handle,#points,#toast){visibility:hidden}
@@ -386,8 +385,8 @@ nav .language{background:#101a2438;backdrop-filter:blur(8px)}
         <a id="shareFacebook" target="_blank" rel="noopener noreferrer">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14.2 22v-9h3.1l.5-3.6h-3.6V7c0-1.1.3-1.9 1.9-1.9H18V2.1L15.3 2c-3.2 0-5.1 1.9-5.1 5.3v2.1H7V13h3.2v9Z"/></svg>Facebook
         </a>
-        <button id="shareInstagram" hidden>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.4" cy="6.6" r=".7" fill="currentColor"/></svg>Instagram
+        <button id="systemShare" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="19" cy="12" r="1" fill="currentColor"/></svg><span></span>
         </button>
         <button id="copyLink">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 15l6-6m-4 8-2 2a4.25 4.25 0 0 1-6-6l4-4a4.25 4.25 0 0 1 6 0m0-2 2-2a4.25 4.25 0 0 1 6 6l-4 4a4.25 4.25 0 0 1-6 0"/></svg><span></span>
@@ -395,7 +394,6 @@ nav .language{background:#101a2438;backdrop-filter:blur(8px)}
       </div>
       <div id="shareStatus" role="status"></div>
       <input id="manualLink" readonly hidden aria-labelledby="shareStatus">
-      <a id="openInstagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" hidden>Instagram ↗</a>
     </article>
     <article id="how">
       <h2>관람 방법</h2>
@@ -436,6 +434,6 @@ nav .language{background:#101a2438;backdrop-filter:blur(8px)}
     window.addEventListener('unhandledrejection',e=>{if(!boot.hidden)failure(e.reason?.message)});
     window.loadWatch=setTimeout(()=>offerRetry(window.exhibitUI?.timeout||'전시장 골목을 준비하고 있어요. 평소보다 조금 더 걸리고 있어요.'),15000);
   </script>
-  <script src="./assets/main-GDZCZKYF.js"></script>
+  <script src="./assets/main-YHHAYUHS.js"></script>
 </body>
 </html>
