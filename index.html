@@ -164,6 +164,10 @@ nav .language{background:#101a2438;backdrop-filter:blur(8px)}
 .language:hover{color:#ffdf99;background:#15191b99}
 .language:focus-within{outline:2px solid #ffdf99}
 .language select{position:absolute;inset:0;width:100%;max-width:none;height:100%;opacity:0;cursor:pointer;font-size:16px}
+#workInfo{margin-top:1.4em}
+#workCaption{color:#faf8f0;line-height:1.55;font-variant-numeric:tabular-nums;text-wrap:balance}
+#workCaption:lang(ko){font-size:clamp(.8rem,3.6vw,.9rem);letter-spacing:-.025em}
+#credits{margin-top:.65em}
 #contact{display:inline-block;font-size:.94rem;color:#ffda9d;text-underline-offset:4px;padding:.55em 0}
 @media(max-width:425px) and (orientation:portrait){
   #statement.reverse #flip{padding:0 9px}
@@ -353,7 +357,10 @@ nav .language{background:#101a2438;backdrop-filter:blur(8px)}
       <p>시간에 따라 골목의 빛이 달라집니다. 눈은 겨울을 가정한 연출입니다. 소리는 스피커 버튼으로 켜고 끕니다.</p>
       <p>민트색 괄호가 움직이는 차를 따라갑니다. 차의 움직임이 음을 내면 괄호가 빨갛게 바뀌고 그 옆에 음이름이 잠깐 나타납니다.</p>
       <p class="detail">← → 지점 이동 · G 지점 목록 · H 화면 표시 · R 첫 위치 · M 소리</p>
-      <p id="credits" class="detail"></p>
+      <div class="detail" id="workInfo">
+        <div id="workCaption"></div>
+        <p id="credits"></p>
+      </div>
       <a id="contact" href="mailto:surrealround@gmail.com">surrealround@gmail.com</a>
     </article>
     <article id="places" hidden><h2>관람 지점</h2><div id="stops"></div></article>
@@ -383,6 +390,6 @@ nav .language{background:#101a2438;backdrop-filter:blur(8px)}
     window.addEventListener('unhandledrejection',e=>{if(!boot.hidden)failure(e.reason?.message)});
     window.loadWatch=setTimeout(()=>offerRetry(window.exhibitUI?.timeout||'전시장 골목을 준비하고 있어요. 평소보다 조금 더 걸리고 있어요.'),15000);
   </script>
-  <script src="./assets/main-NMBUVMZT.js"></script>
+  <script src="./assets/main-XBIOTMR6.js"></script>
 </body>
 </html>
