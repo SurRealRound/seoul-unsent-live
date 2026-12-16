@@ -131,8 +131,6 @@ dialog em{color:#f4ca83;font-style:normal}dialog p{margin:1.4em 0 0}dialog .deta
 dialog{overflow-wrap:anywhere;overscroll-behavior:contain;user-select:text;-webkit-user-select:text}
 dialog:lang(zh),dialog:lang(ja){word-break:normal}
 dialog>form[method=dialog]{z-index:2}
-dialog select{max-width:80%;border:1px solid #afb7c45c;background:#25323b;color:#fff6df;min-height:38px;font:inherit;font-size:.9rem;border-radius:5px;padding:0 .4rem}
-#helpLanguage{margin-top:1.3rem}
 #info:has(#sharing:not([hidden])){width:min(422px,94vw);padding:22px;border-radius:16px}
 #sharing h2{margin:0 40px 14px 0;font-size:1.06rem;letter-spacing:0}
 #sharing figure{margin:0}
@@ -192,10 +190,7 @@ nav .language{background:#101a2438;backdrop-filter:blur(8px)}
 .language:hover{color:#ffdf99;background:#15191b99}
 .language:focus-within{outline:2px solid #ffdf99}
 .language select{position:absolute;inset:0;width:100%;max-width:none;height:100%;opacity:0;cursor:pointer;font-size:16px}
-#workInfo{margin-top:1.4em}
-#workCaption{color:#faf8f0;line-height:1.55;font-variant-numeric:tabular-nums;text-wrap:balance}
-#workCaption:lang(ko){font-size:clamp(.8rem,3.6vw,.9rem);letter-spacing:-.025em}
-#credits{margin-top:.65em}
+#credits{margin-top:1.4em}
 #contact{display:inline-block;font-size:.94rem;color:#ffda9d;text-underline-offset:4px;padding:.55em 0}
 @media(max-width:425px) and (orientation:portrait){
   #statement.reverse #flip{padding:0 9px}
@@ -404,7 +399,6 @@ nav .language{background:#101a2438;backdrop-filter:blur(8px)}
     </article>
     <article id="how">
       <h2>관람 방법</h2>
-      <select id="helpLanguage" aria-label="언어"></select>
       <div id="symbols"></div>
       <p>화면을 끌어 둘러보세요. 바닥의 원을 누르면 그 위치에서 작품이나 건물을 바라봅니다. 다른 바닥을 누르거나 WASD·위아래 방향키로 걸을 수도 있어요.</p>
       <p>골목에서는 전시장이 보이는 범위에서만 걸을 수 있어요. 이동하면 시선이 전시장으로 돌아옵니다. 멈춘 뒤 화면을 끌면 주변을 볼 수 있어요.</p>
@@ -412,10 +406,7 @@ nav .language{background:#101a2438;backdrop-filter:blur(8px)}
       <p>시간에 따라 골목의 빛이 달라집니다. 눈은 겨울을 가정한 연출입니다. 소리는 스피커 버튼으로 켜고 끕니다.</p>
       <p>민트색 괄호가 움직이는 차를 따라갑니다. 차의 움직임이 음을 내면 괄호가 빨갛게 바뀌고 그 옆에 음이름이 잠깐 나타납니다.</p>
       <p class="detail">← → 지점 이동 · G 지점 목록 · H 화면 표시 · R 첫 위치 · M 소리</p>
-      <div class="detail" id="workInfo">
-        <div id="workCaption"></div>
-        <p id="credits"></p>
-      </div>
+      <div class="detail" id="credits"></div>
       <a id="contact" href="mailto:surrealround@gmail.com">surrealround@gmail.com</a>
     </article>
     <article id="places" hidden><h2>관람 지점</h2><div id="stops"></div></article>
@@ -445,6 +436,6 @@ nav .language{background:#101a2438;backdrop-filter:blur(8px)}
     window.addEventListener('unhandledrejection',e=>{if(!boot.hidden)failure(e.reason?.message)});
     window.loadWatch=setTimeout(()=>offerRetry(window.exhibitUI?.timeout||'전시장 골목을 준비하고 있어요. 평소보다 조금 더 걸리고 있어요.'),15000);
   </script>
-  <script src="./assets/main-YFDTWKGW.js"></script>
+  <script src="./assets/main-5MLY7L46.js"></script>
 </body>
 </html>
