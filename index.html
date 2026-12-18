@@ -423,13 +423,16 @@ nav .language{background:#101a2438;backdrop-filter:blur(8px)}
 </script>
   <script>
     const boot=document.getElementById('boot'),retry=document.getElementById('retry');
-    const fallback=new URL(location.href);
-    let safeMode=fallback.searchParams.get('quality')==='safe';
+    let safeMode=new URLSearchParams(location.search).get('quality')==='safe';
     window.bootProgress=(percent,light)=>{
       safeMode=light;
       document.getElementById('progress').value=percent;
     };
-    fallback.searchParams.set('quality','safe');
+    window.finishBoot=()=>{
+      clearTimeout(loadWatch);
+      retry.hidden=true;
+      boot.hidden=true;
+    };
     function offerRetry(text){
       boot.hidden=false;
       document.getElementById('message').textContent=text;
@@ -437,14 +440,21 @@ nav .language{background:#101a2438;backdrop-filter:blur(8px)}
       retry.hidden=false;
     }
     function failure(reason){
-      clearTimeout(window.loadWatch);
+      clearTimeout(loadWatch);
       offerRetry((window.exhibitUI?.error||'장면을 열지 못했어요.')+' '+(reason||''));
     }
-    retry.onclick=()=>safeMode?location.reload():location.replace(fallback.href);
+    retry.onclick=()=>{
+      if(safeMode)return location.reload();
+      const fallback=new URL(location.href);
+      fallback.searchParams.set('quality','safe');
+      location.replace(fallback.href);
+    };
     window.addEventListener('error', e=>{if(!boot.hidden)failure(e.message)});
     window.addEventListener('unhandledrejection',e=>{if(!boot.hidden)failure(e.reason?.message)});
-    window.loadWatch=setTimeout(()=>offerRetry(window.exhibitUI?.timeout||'전시장 골목을 준비하고 있어요. 평소보다 조금 더 걸리고 있어요.'),15000);
+    const loadWatch=setTimeout(()=>{
+      if(!boot.hidden)offerRetry(window.exhibitUI?.timeout||'전시장 골목을 준비하고 있어요. 평소보다 조금 더 걸리고 있어요.');
+    },15000);
   </script>
-  <script src="./assets/main-TIBFLNCI.js"></script>
+  <script src="./assets/main-QXLPVJI4.js"></script>
 </body>
 </html>
